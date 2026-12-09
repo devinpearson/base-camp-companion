@@ -4,6 +4,29 @@ A Chrome extension that adds a clearer home view to Toastmasters Base Camp (your
 
 Unofficial and member-made. Not produced or endorsed by Toastmasters International.
 
+## Screenshots
+
+The Chrome Web Store listing images live in `store/`.
+
+| Home: your next step first | Home: checklist, requests and shortcuts |
+| --- | --- |
+| ![Home view leading with the next step on the focus path](store/01-home-next-step.png) | ![Level checklist with the requests and shortcuts cards](store/02-home-checklist.png) |
+
+| Inside a project | Path overview |
+| --- | --- |
+| ![Project view with the project's pages grouped into parts](store/03-project-view.png) | ![Path overview with progress and every level](store/04-path-overview.png) |
+
+| File | Use | Size |
+| --- | --- | --- |
+| `store/01-home-next-step.png` | Store screenshot 1 | 1280x800 |
+| `store/02-home-checklist.png` | Store screenshot 2 | 1280x800 |
+| `store/03-project-view.png` | Store screenshot 3 | 1280x800 |
+| `store/04-path-overview.png` | Store screenshot 4 | 1280x800 |
+| `store/promo-tile-440x280.png` | Small promo tile | 440x280 |
+| `store/store-icon-128.png` | Store icon | 128x128 |
+
+`store/` is for the listing only. Leave it out of the zip uploaded to the store.
+
 ## Status
 
 Personal use only for now. Sharing or publishing is on hold until Toastmasters International's terms and brand questions are answered. Keep this repository private until then.
@@ -38,6 +61,7 @@ Options: the extension's Details page, then "Extension options".
 | `src/learning.js` | In-path: mounts the rail and header on `/learning/` pages |
 | `options/` | Settings page |
 | `popup/` | Toolbar popup: one on/off switch for the whole extension |
+| `store/` | Chrome Web Store listing images (not part of the extension) |
 | `test/model.test.js` | Unit tests: `node --test` |
 
 ## Endpoints used
