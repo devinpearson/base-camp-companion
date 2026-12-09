@@ -17,6 +17,22 @@ ol { list-style: none; margin: 0; padding: 0; }
 .mark--done { background: var(--loyal-blue); }
 .mark--here { border-color: var(--true-maroon); }
 .mark--done.mark--here { background: var(--true-maroon); }
+.step--plain { padding-left: 38px; }
+/* The level's own page is the heading above its projects, not one of them. */
+.lvl { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; padding: 8px 8px 8px 12px; border-left: 4px solid var(--loyal-blue); }
+.lvl--here { background: var(--fair-gray); border-left-color: var(--true-maroon); }
+.lvl__title { font: 700 17px/24px var(--font-display); color: var(--loyal-blue); text-decoration: none; }
+a.lvl__title:hover, .lvl__link:hover { text-decoration: underline; }
+.lvl__link { color: var(--blissful-blue); }
+.level .lvl { margin-top: 0; padding: 4px 8px 4px 20px; border-left: 0; }
+.level .steps, .level .finish { margin-left: 12px; }
+.level .finish { margin-bottom: 8px; }
+/* The completion request closes the level: ruled off, square marker. */
+.finish { display: flex; flex-direction: column; gap: 4px; padding-top: 4px; border-top: 1px solid var(--cool-gray); }
+.finish__row { display: flex; align-items: flex-start; gap: 10px; padding: 6px 8px 10px; border-left: 4px solid transparent; }
+.finish--here .finish__row { background: var(--fair-gray); border-left-color: var(--true-maroon); }
+.finish--here .step__title { font-weight: 600; }
+.mark--finish { border-radius: 4px; }
 .level { border-bottom: 1px solid var(--cool-gray); }
 .level summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--loyal-blue); }
 .level summary::before { content: '+'; width: 20px; font-weight: 700; }

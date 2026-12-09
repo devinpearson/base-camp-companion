@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Base Camp Companion (unofficial)",
   "short_name": "BC Companion",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "description": "Clearer home and in-path views for Toastmasters Base Camp. Unofficial, member-made. Your data stays in this browser.",
   "permissions": [
     "storage"

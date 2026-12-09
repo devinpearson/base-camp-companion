@@ -21,18 +21,71 @@
     return a;
   }
 
-  function stepItem(s, go, pagesNote) {
-    const note = s.current
+  function stepNote(s, pagesNote, idle) {
+    return s.current
       ? 'You are here' + (pagesNote ? ' · ' + pagesNote : '')
       : s.next && !s.complete ? 'Next step'
-      : s.complete ? 'Done' : s.kind === 'intro' ? 'Requirements and checklist' : s.kind === 'electives' ? 'Where electives are chosen' : s.kind === 'completion' ? 'Ask for approval when the level is done' : 'To do';
+      : s.complete ? 'Done' : idle;
+  }
+
+  // A project: the only kind of step that gets a progress circle.
+  function stepItem(s, go, pagesNote) {
     return el('li', { class: 'step' + (s.current ? ' step--here' : '') }, [
       mark(s.complete, s.current),
       el('div', { class: 'step__text' }, [
         link('step__title', s.url, s.title, go, s.current ? { 'aria-current': 'step' } : null),
-        el('span', { class: 'caption', text: note }),
+        el('span', { class: 'caption', text: stepNote(s, pagesNote, 'To do') }),
       ]),
     ]);
+  }
+
+  // The electives chooser sits among the projects but is not one: no circle.
+  function chooserItem(s, go) {
+    return el('li', { class: 'step step--plain' + (s.current ? ' step--here' : '') }, [
+      el('div', { class: 'step__text' }, [
+        link('step__title', s.url, s.title, go, s.current ? { 'aria-current': 'step' } : null),
+        el('span', { class: 'caption', text: s.current ? 'You are here' : s.next && !s.complete ? 'Next step · choose your electives' : 'Where electives are chosen' }),
+      ]),
+    ]);
+  }
+
+  // One level, drawn as what it is: the level's own page as the heading, its
+  // projects as the list, and the completion request as a closing step.
+  // `heading` is false inside a collapsed level, whose summary already names it.
+  function levelNodes(level, go, pagesNote, heading) {
+    const intro = level.steps.find((s) => s.kind === 'intro');
+    const finish = level.steps.filter((s) => s.kind === 'completion');
+    const body = level.steps.filter((s) => s !== intro && s.kind !== 'completion');
+    const count = level.total ? level.done + ' of ' + level.total : '';
+    const nodes = [];
+    if (intro) {
+      nodes.push(el('div', { class: 'lvl' + (intro.current ? ' lvl--here' : '') }, [
+        heading ? link('lvl__title', intro.url, intro.title, go, intro.current ? { 'aria-current': 'step' } : null) : null,
+        heading
+          ? el('span', { class: 'caption', text: intro.current ? 'You are here · level requirements and checklist' : 'Level requirements and checklist' })
+          : link('caption lvl__link', intro.url, intro.current ? 'Level requirements and checklist · you are here' : 'Level requirements and checklist', go, intro.current ? { 'aria-current': 'step' } : null),
+      ]));
+    } else if (heading) {
+      nodes.push(el('div', { class: 'lvl' }, [el('span', { class: 'lvl__title', text: level.title })]));
+    }
+    if (body.length) {
+      if (heading) nodes.push(el('span', { class: 'eyebrow eyebrow--maroon', text: 'Projects' + (count ? ' · ' + count + ' done' : '') }));
+      nodes.push(el('ol', { class: 'steps', 'aria-label': 'Projects' }, body.map((s) => (s.kind === 'electives' ? chooserItem(s, go) : stepItem(s, go, pagesNote)))));
+    }
+    for (const s of finish) {
+      const idle = level.total > 1 ? 'Ask for approval once all ' + level.total + ' projects are done' : 'Ask for approval when the level is done';
+      nodes.push(el('div', { class: 'finish' + (s.current ? ' finish--here' : '') }, [
+        el('span', { class: 'eyebrow eyebrow--maroon', text: 'To finish the level' }),
+        el('div', { class: 'finish__row' }, [
+          el('span', { class: 'mark mark--finish' + (s.complete ? ' mark--done' : '') + (s.current ? ' mark--here' : ''), 'aria-hidden': 'true', text: s.complete ? '✓' : '' }),
+          el('div', { class: 'step__text' }, [
+            link('step__title', s.url, s.title, go, s.current ? { 'aria-current': 'step' } : null),
+            el('span', { class: 'caption', text: s.complete ? 'Approved' : stepNote(s, '', idle) }),
+          ]),
+        ]),
+      ]));
+    }
+    return nodes;
   }
 
   function keepOpen(mount, draw) {
@@ -57,16 +110,14 @@
       el('div', { class: 'row' }, [bar(m.pct, 'Path progress ' + m.pct + ' percent', false), el('span', { class: 'caption strong', text: m.pct + '%' })]),
     ];
     if (m.level) {
-      nodes.push(el('span', { class: 'eyebrow eyebrow--maroon', text: m.level.title + (m.level.total ? ' · ' + m.level.done + ' of ' + m.level.total + ' projects' : '') }));
-      nodes.push(el('ol', { class: 'steps' }, m.level.steps.map((s) => stepItem(s, go, pagesNote))));
+      for (const node of levelNodes(m.level, go, pagesNote, true)) nodes.push(node);
     }
     const others = m.levels.filter((l) => l !== m.level);
     if (others.length) {
       const levels = others.map((l) =>
         el('details', { class: 'level', 'data-key': 'level-' + l.id }, [
           el('summary', { text: l.title + (l.total ? ' · ' + l.done + ' of ' + l.total : '') }),
-          el('ol', { class: 'steps' }, l.steps.map((s) => stepItem(s, go, ''))),
-        ])
+        ].concat(levelNodes(l, go, '', false)))
       );
       if (simple && m.level) {
         // Simple view: the other levels sit behind one row.
