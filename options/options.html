@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Base Camp Companion options</title>
+<style>
+  body { font: 16px/24px Arial, "Segoe UI", sans-serif; margin: 24px; min-width: 360px; color: #000; }
+  h1 { font-size: 20px; line-height: 28px; color: #004165; margin: 0 0 16px; }
+  h2 { font-size: 16px; line-height: 24px; color: #772432; margin: 16px 0 0; }
+  .hint { margin: 0 0 8px; }
+  label { display: flex; gap: 8px; align-items: center; min-height: 44px; }
+  p { font-size: 13px; line-height: 18px; margin: 16px 0 0; }
+  select { min-height: 44px; font: inherit; }
+  button { min-height: 44px; padding: 0 16px; margin-top: 8px; border: 2px solid #004165; border-radius: 4px; background: #fff; color: #004165; font: inherit; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>Base Camp Companion</h1>
+<label><input type="checkbox" id="enabled"> <strong>Companion on</strong></label>
+<p class="hint">Turn this off to see Base Camp exactly as Toastmasters built it. While it is off the companion adds nothing and reads nothing. The same switch is on the toolbar icon.</p>
+<label><input type="checkbox" id="showHome"> Show the companion home panel</label>
+<label><input type="checkbox" id="inPath"> Use the companion menu and project header inside a path</label>
+<label><input type="checkbox" id="hideNotStarted"> Hide paths I have not started</label>
+<h2>View</h2>
+<label>Layout inside a path
+  <select id="view">
+    <option value="simple">Simple: inside a path, a one-line header and the lesson first</option>
+    <option value="full">Full: inside a path, parts, pages and downloads always shown</option>
+  </select>
+</label>
+<h2>Look</h2>
+<label>Band colour
+  <select id="band">
+    <option value="blue">Loyal Blue</option>
+    <option value="maroon">True Maroon</option>
+  </select>
+</label>
+<label><input type="checkbox" id="compact"> Compact layout</label>
+<h2>Home panel</h2>
+<label><input type="checkbox" id="hideStock"> Hide Base Camp's own "Welcome" and "Active" cards</label>
+<label><input type="checkbox" id="showLevel"> Show the level at a glance</label>
+<label><input type="checkbox" id="showRequests"> Show requests</label>
+<label><input type="checkbox" id="showShortcuts"> Show shortcuts</label>
+<button type="button" id="clearFocus">Clear pinned focus path</button>
+<p>Unofficial member-made tool, not produced or endorsed by Toastmasters International. Settings are stored by your browser. Nothing is sent to any other service.</p>
+<script src="options.js"></script>
+</body>
+</html>

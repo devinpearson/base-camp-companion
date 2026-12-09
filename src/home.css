@@ -1,0 +1,111 @@
+/* Loaded inside the panel's shadow root, so nothing here touches Base Camp's own styles.
+   Colours, type and spacing follow the Toastmasters International brand manual values. */
+:host { all: initial; }
+.bcc {
+  --loyal-blue: #004165; --true-maroon: #772432; --cool-gray: #a9b2b1; --happy-yellow: #f2df74;
+  --blissful-blue: #006094; --fair-gray: #f5f5f5; --deep-maroon: #3b0104; --rich-maroon: #781327;
+  /* Gotham and Myriad Pro are left out on purpose: a partial local install
+     (one weight only) renders everything in that weight. Lato is the font
+     Base Camp itself loads, so it is always available. */
+  --font-display: Montserrat, Lato, Arial, sans-serif;
+  --font-body: "Source Sans 3", Lato, Arial, "Segoe UI", sans-serif;
+  display: block; font: 400 16px/24px var(--font-body); color: #000; text-align: left;
+}
+.bcc * { box-sizing: border-box; }
+h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+.h1 { font: 700 40px/48px var(--font-display); }
+.h2 { font: 500 32px/40px var(--font-display); color: var(--loyal-blue); }
+.h3 { font: 500 24px/32px var(--font-display); color: var(--loyal-blue); }
+.h4 { font: 500 20px/28px var(--font-display); color: var(--loyal-blue); }
+.eyebrow { font: 700 13px/18px var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; }
+.eyebrow--maroon { color: var(--true-maroon); }
+.lead { font-size: 18px; line-height: 28px; }
+.strong { font-weight: 600; }
+.caption { font-size: 13px; line-height: 18px; }
+.note { padding: 16px 32px; }
+
+a { color: var(--blissful-blue); text-decoration: underline; }
+a:hover { color: var(--loyal-blue); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--blissful-blue); outline-offset: 2px; }
+.band a:focus-visible { outline-color: var(--happy-yellow); }
+
+.band { background: linear-gradient(180deg, var(--loyal-blue), var(--blissful-blue)); color: #fff; }
+.band__inner { max-width: 1200px; margin: 0 auto; padding: 48px 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+.band__text { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.next { flex: 1 1 420px; min-width: 0; background: #fff; color: #000; border-radius: 8px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+
+.rule { width: 48px; height: 4px; background: var(--true-maroon); }
+.rule--yellow { width: 64px; background: var(--happy-yellow); }
+.row { display: flex; align-items: center; gap: 16px; }
+.row--wrap { flex-wrap: wrap; }
+
+.bar { flex: 1 1 200px; max-width: 360px; height: 8px; background: var(--fair-gray); outline: 1px solid var(--cool-gray); }
+.bar__fill { height: 8px; background: var(--loyal-blue); }
+.bar--brand { background: rgba(255, 255, 255, 0.3); outline: none; }
+.bar--brand .bar__fill { background: var(--happy-yellow); }
+
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 24px; border-radius: 4px; font: 500 16px/24px var(--font-display); text-decoration: none; }
+.btn--primary { background: var(--true-maroon); color: #fff; }
+.btn--primary:hover { background: #5e1c28; color: #fff; }
+.btn--outline { border: 2px solid var(--loyal-blue); color: var(--loyal-blue); }
+.link { min-height: 44px; padding: 0 8px; border: 0; background: none; font: inherit; color: var(--blissful-blue); text-decoration: underline; cursor: pointer; }
+
+.body { max-width: 1200px; margin: 0 auto; padding: 48px 32px; display: flex; flex-direction: column; gap: 16px; }
+.path { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 16px 0; border-bottom: 1px solid var(--cool-gray); }
+.path__name { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; }
+.path__name a { color: var(--loyal-blue); }
+.path__pct { width: 48px; text-align: right; }
+.panel { background: var(--fair-gray); border-radius: 8px; padding: 24px; }
+.panel summary { cursor: pointer; }
+.panel .path:last-child { border-bottom: 0; }
+
+/* Level at a glance, requests and shortcuts */
+.cols { display: flex; flex-wrap: wrap; gap: 48px; margin-bottom: 32px; }
+.col { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.col--main { flex: 999 1 520px; }
+.col--side { flex: 1 1 320px; gap: 24px; }
+.check { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--cool-gray); }
+.check__title { flex: 1 1 auto; min-width: 0; color: var(--loyal-blue); text-decoration: none; }
+.check__title:hover { text-decoration: underline; }
+.check__state { color: var(--loyal-blue); white-space: nowrap; }
+.tick { flex-shrink: 0; width: 24px; height: 24px; border: 2px solid var(--loyal-blue); border-radius: 4px; color: #fff; font: 700 14px/20px Arial, sans-serif; text-align: center; }
+.tick--done { background: var(--loyal-blue); }
+.card { background: var(--fair-gray); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.shortcuts li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 10px 0; border-bottom: 1px solid var(--cool-gray); }
+.shortcuts li:last-child { border-bottom: 0; }
+.caption .link { min-height: 32px; font-size: 13px; }
+.check__title--plain { color: #000; }
+.check__state--flag { color: var(--true-maroon); }
+
+/* Look options. Maroon band: the brand's True Maroon gradient; the main
+   button switches to Loyal Blue so it still stands out on the white card. */
+.bcc--maroon .band { background: linear-gradient(180deg, var(--deep-maroon), var(--rich-maroon)); }
+.bcc--maroon .btn--primary { background: var(--loyal-blue); }
+.bcc--maroon .btn--primary:hover { background: #00304b; }
+.bcc--maroon .eyebrow--maroon { color: var(--loyal-blue); }
+.bcc--maroon .rule { background: var(--loyal-blue); }
+.bcc--maroon .rule--yellow { background: var(--happy-yellow); }
+
+/* Compact layout: same content, tighter spacing. Touch targets stay 44px. */
+.bcc--compact .band__inner { padding: 24px 32px; gap: 24px; }
+.bcc--compact .band__text { gap: 10px; }
+.bcc--compact .next { padding: 20px 24px; gap: 10px; }
+.bcc--compact .h1 { font-size: 30px; line-height: 38px; }
+.bcc--compact .h2 { font-size: 24px; line-height: 32px; }
+.bcc--compact .body { padding: 24px 32px; gap: 12px; }
+.bcc--compact .cols { gap: 32px; margin-bottom: 16px; }
+.bcc--compact .col { gap: 10px; }
+.bcc--compact .check { padding: 8px 0; }
+.bcc--compact .card { padding: 16px 20px; }
+.bcc--compact .path { padding: 10px 0; }
+
+/* Project downloads, loading placeholder, hidden heading, link size */
+.res { display: flex; flex-wrap: wrap; gap: 0 24px; border-top: 1px solid var(--cool-gray); padding-top: 8px; }
+.res li { min-height: 32px; display: flex; align-items: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.caption a { display: inline-block; padding: 4px 0; }
+p.h1 { color: #fff; }
+.note-inline { color: var(--loyal-blue); font-weight: 600; }
+

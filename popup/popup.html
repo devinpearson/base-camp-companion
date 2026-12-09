@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Base Camp Companion</title>
+<style>
+  body { font: 15px/22px Arial, "Segoe UI", sans-serif; margin: 0; padding: 16px; width: 280px; color: #000; }
+  h1 { font-size: 16px; line-height: 22px; color: #004165; margin: 0 0 4px; }
+  p { font-size: 13px; line-height: 18px; margin: 0 0 12px; }
+  label { display: flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 600; }
+  input { width: 20px; height: 20px; }
+  button { min-height: 40px; padding: 0 12px; border: 2px solid #004165; border-radius: 4px; background: #fff; color: #004165; font: inherit; cursor: pointer; }
+  #state { color: #772432; }
+</style>
+</head>
+<body>
+<h1>Base Camp Companion</h1>
+<label><input type="checkbox" id="enabled"> Companion on</label>
+<p id="state" role="status"></p>
+<button type="button" id="options">More options</button>
+<script src="popup.js"></script>
+</body>
+</html>
