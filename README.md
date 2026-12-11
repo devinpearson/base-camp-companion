@@ -29,7 +29,7 @@ The Chrome Web Store listing images live in `store/`.
 
 ## Status
 
-Personal use only for now. Sharing or publishing is on hold until Toastmasters International's terms and brand questions are answered. Keep this repository private until then.
+Personal use only for now. Sharing or publishing is on hold until Toastmasters International's terms and brand questions are answered.
 
 ## Principles
 
