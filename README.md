@@ -29,7 +29,10 @@ The Chrome Web Store listing images live in `store/`.
 
 ## Status
 
-Personal use only for now. Sharing or publishing is on hold until Toastmasters International's terms and brand questions are answered.
+Published on the [Chrome Web Store](https://chromewebstore.google.com/detail/base-camp-companion-unoff/bcnbcgmhjalalifiafnakgfnhbhmakph).
+
+- Website for members, with install and how-to help: https://basecamp.devinpearson.me
+- Privacy policy: https://reports.devinpearson.me/base-camp-companion/privacy
 
 ## Principles
 
@@ -79,10 +82,6 @@ All on `https://basecamp.toastmasters.org`, with the member's session cookie:
 - `/xblock/{block}` (HTML of the level checklist page, parsed without running it)
 
 These are undocumented and can change without notice.
-
-## Not built yet
-
-- A Chrome Web Store listing (see the terms and brand note in the project before publishing)
 
 ## Third-party files
 
