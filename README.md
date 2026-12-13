@@ -59,6 +59,7 @@ Options: the extension's Details page, then "Extension options".
 | `src/model.js` | Pure logic: next step, focus path, home model |
 | `src/view.js` | Builds the panel's DOM (textContent only) |
 | `src/home.css` | Panel styles, loaded inside a shadow root |
+| `src/styles.js` | Attaches the CSS as adopted stylesheets (not blockable by the page's CSP), with a `<link>`/`<style>` fallback |
 | `src/content.js` | Home: mounts the panel, watches the single-page app's route changes |
 | `src/path-view.js`, `src/path.css` | In-path view: level rail, project header, parts, project kit |
 | `src/learning.js` | In-path: mounts the rail and header on `/learning/` pages |

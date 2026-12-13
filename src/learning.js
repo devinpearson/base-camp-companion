@@ -21,12 +21,7 @@
     const host = document.createElement('div');
     host.id = id;
     const shadow = host.attachShadow({ mode: 'open' });
-    for (const file of ['src/home.css', 'src/path.css']) {
-      const css = document.createElement('link');
-      css.rel = 'stylesheet';
-      css.href = chrome.runtime.getURL(file);
-      shadow.appendChild(css);
-    }
+    BCCStyles.attach(shadow, ['src/home.css', 'src/path.css']);
     const mount = document.createElement('div');
     mount.className = 'bcc';
     shadow.appendChild(mount);
@@ -57,14 +52,9 @@
       if (other !== side || !hide) other.removeAttribute('data-bcc-rail');
     }
     if (side && hide) side.setAttribute('data-bcc-rail', '');
-    if (!document.getElementById(STYLE_ID)) {
-      const style = document.createElement('style');
-      style.id = STYLE_ID;
-      style.textContent = '.sidebarContainer[data-bcc-rail] > aside, .sidebarContainer[data-bcc-rail] > .nav-underline-tabs { display: none !important; }' +
-        // Simple view on the overview page: one "next step", not two.
-        ' html[data-bcc-one-next] .overview-header { display: none !important; }';
-      document.head.appendChild(style);
-    }
+    BCCStyles.page(STYLE_ID, '.sidebarContainer[data-bcc-rail] > aside, .sidebarContainer[data-bcc-rail] > .nav-underline-tabs { display: none !important; }' +
+      // Simple view on the overview page: one "next step", not two.
+      ' html[data-bcc-one-next] .overview-header { display: none !important; }');
   }
 
   function cleanup() {

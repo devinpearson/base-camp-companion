@@ -53,12 +53,10 @@
       host = document.createElement('div');
       host.id = HOST_ID;
       const shadow = host.attachShadow({ mode: 'open' });
-      const css = document.createElement('link');
-      css.rel = 'stylesheet';
-      css.href = chrome.runtime.getURL('src/home.css');
+      BCCStyles.attach(shadow, ['src/home.css']);
       const mount = document.createElement('div');
       mount.className = 'bcc';
-      shadow.append(css, mount);
+      shadow.append(mount);
     }
     // The dashboard is a React app and may re-render <main>; keep the host first.
     if (host.parentElement !== main || main.firstElementChild !== host) main.prepend(host);
@@ -102,12 +100,7 @@
   }
 
   function hideStockCards(hide) {
-    if (!document.getElementById(HIDE_STYLE_ID)) {
-      const style = document.createElement('style');
-      style.id = HIDE_STYLE_ID;
-      style.textContent = '[data-bcc-hidden] { display: none !important; }';
-      (document.head || document.documentElement).appendChild(style);
-    }
+    BCCStyles.page(HIDE_STYLE_ID, '[data-bcc-hidden] { display: none !important; }');
     const want = hide ? stockBlocks() : [];
     for (const node of document.querySelectorAll('[data-bcc-hidden]')) if (!want.includes(node)) node.removeAttribute('data-bcc-hidden');
     for (const node of want) if (!node.hasAttribute('data-bcc-hidden')) node.setAttribute('data-bcc-hidden', '');
