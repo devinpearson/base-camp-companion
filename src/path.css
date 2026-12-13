@@ -83,6 +83,26 @@ a.lvl__title:hover, .lvl__link:hover { text-decoration: underline; }
 .slim { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 12px 20px; margin-bottom: 8px; }
 .slim__text { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .slim__title { font: 700 20px/26px var(--font-display); color: #fff; }
+/* Parts as stops on a line */
+.track { padding: 14px 8px 10px; margin-bottom: 8px; }
+.track__stops { display: flex; align-items: flex-start; }
+.stop { flex: 1 1 0; min-width: 0; position: relative; }
+.stop::before, .stop::after { content: ''; position: absolute; top: 11px; height: 2px; width: 50%; background: var(--cool-gray); }
+.stop::before { left: 0; }
+.stop::after { right: 0; }
+.stop:first-child::before, .stop:last-child::after { display: none; }
+.stop--in::before, .stop--out::after { background: var(--loyal-blue); }
+.stop__link { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 0 4px; text-align: center; text-decoration: none; color: var(--loyal-blue); }
+.stop__dot { box-sizing: border-box; width: 24px; height: 24px; margin-bottom: 5px; border: 2px solid var(--loyal-blue); border-radius: 50%; background: #fff; color: #fff; font: 700 13px/20px Arial, sans-serif; }
+.stop--done .stop__dot { background: var(--loyal-blue); }
+.stop--here .stop__dot { border-color: var(--true-maroon); background: var(--true-maroon); box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--true-maroon); }
+.stop__label { font: 700 12px/16px var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; }
+.stop__title { font-size: 14px; line-height: 18px; color: #000; overflow-wrap: anywhere; }
+.stop__link:hover .stop__title { text-decoration: underline; }
+.stop--here .stop__label { color: var(--true-maroon); }
+.stop--here .stop__title { font-weight: 600; }
+.stop__note { font-size: 12px; line-height: 16px; color: var(--true-maroon); font-weight: 600; }
+.stop--done .stop__note { color: var(--loyal-blue); font-weight: 400; }
 .btn--onbrand { background: #fff; color: var(--loyal-blue); }
 .btn--onbrand:hover { background: var(--fair-gray); color: var(--loyal-blue); }
 .kit--menu[open] { padding-top: 0; }

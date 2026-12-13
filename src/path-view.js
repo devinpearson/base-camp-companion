@@ -151,6 +151,27 @@
     return p.parts.length > 1 ? el('ol', { class: 'parts' }, p.parts.map((part) => partCard(part, go))) : null;
   }
 
+  // Simple view: the project's parts as stops on a line, always visible, so
+  // "where am I in this project" does not need the menu opened.
+  function partsTrack(p, go) {
+    if (p.parts.length < 2) return null;
+    const here = p.parts.findIndex((x) => x.current);
+    const stops = p.parts.map((part, i) => {
+      const inPart = part.current && part.pages.length > 1 && p.page ? part.pages.indexOf(p.page) + 1 : 0;
+      const note = part.current ? 'You are here' + (inPart ? ' · page ' + inPart + ' of ' + part.pages.length : '') : part.done ? 'Done' : '';
+      const cls = 'stop' + (part.current ? ' stop--here' : part.done ? ' stop--done' : '') + (here >= 0 && i <= here ? ' stop--in' : '') + (here >= 0 && i < here ? ' stop--out' : '');
+      const a = link('stop__link', part.url, '', go, part.current ? { 'aria-current': 'step' } : null);
+      a.append(
+        el('span', { class: 'stop__dot', 'aria-hidden': 'true', text: part.done && !part.current ? '✓' : '' }),
+        el('span', { class: 'stop__label', text: part.label }),
+        el('span', { class: 'stop__title', text: part.title }),
+        note ? el('span', { class: 'stop__note', text: note }) : ''
+      );
+      return el('li', { class: cls }, [a]);
+    });
+    return el('nav', { class: 'track', 'aria-label': 'Parts of this project' }, [el('ol', { class: 'track__stops' }, stops)]);
+  }
+
   function pageButtons(p, go) {
     if (!(p.part && p.page && p.part.pages.length > 1)) return null;
     return el('div', { class: 'here' }, [
@@ -193,7 +214,9 @@
       ]),
       form ? el('a', { class: 'btn btn--onbrand', href: form.url, target: '_blank', rel: 'noopener', text: 'Evaluation form' }) : null,
     ]));
-    const menu = [partsStrip(p, go), pageButtons(p, go)];
+    const track = partsTrack(p, go);
+    if (track) mount.appendChild(track);
+    const menu = [pageButtons(p, go)];
     const others = m.resources.filter((r) => r !== form);
     if (others.length) {
       menu.push(el('ul', { class: 'res res--project' }, [el('li', { class: 'eyebrow eyebrow--maroon', text: 'Downloads' })].concat(
@@ -202,7 +225,7 @@
     }
     menu.push(el('ul', { class: 'kit__list' }, kitItems(p, go)));
     mount.appendChild(el('details', { class: 'kit kit--menu', 'data-key': 'project-menu' }, [
-      el('summary', { class: 'eyebrow eyebrow--maroon', text: 'Project menu · parts, downloads, completion pages' }),
+      el('summary', { class: 'eyebrow eyebrow--maroon', text: 'Project menu · ' + (track ? '' : 'parts, ') + 'pages, downloads, completion pages' }),
     ].concat(menu.filter(Boolean))));
   }
 
